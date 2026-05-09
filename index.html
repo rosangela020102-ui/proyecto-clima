@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeteoDash — El Panel de Rossy 💕</title>
+    <link rel="icon" href="https://res.cloudinary.com/duxi2g38b/image/upload/v1777318287/Gemini_Generated_Image_netdpknetdpknetd_c8sovu.png" type="image/x-icon"/>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <nav class="glass-nav">
+        <a href="#" id="boton-inicio">Reloj</a>
+        <a href="#" id="boton-clima">Clima</a>
+        <a href="#" id="boton-pass">Generador</a>
+        <a href="#" id="boton-links">Mis Links</a>
+    </nav>
+
+    <!-- SECCIÓN 1: INICIO -->
+    <section id="seccion-inicio" class="page-view">
+        <div class="clock-container">
+            <div id="reloj-digital">
+                <span id="horas">00</span><span class="dots">:</span><span id="minutos">00</span><span class="dots">:</span><span id="segundos">00</span>
+            </div>
+            <div id="fecha-actual"><b>Cargando fecha...</b></div>
+            <div id="mensaje-bienvenida"><u>Hola, cargando mensaje...</u></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: CLIMA -->
+    <section id="seccion-clima" class="page-view">
+        <div class="clock-container">
+            <h3>☁️ <b>Estación del Clima</b></h3>
+            <div class="search-box">
+                <input type="text" id="entrada-ciudad" placeholder="Busca una ciudad...">
+                <button id="boton-buscar">🔍</button>
+            </div>
+
+            <div id="info-clima" class="weather-content">
+                <h2 id="nombre-ciudad">--</h2>
+                <img id="icono-clima" src="" alt="clima">
+                <div class="temp-display">
+                    <span id="num-temperatura">--</span>°C
+                </div>
+                <p id="texto-descripcion">--</p>
+                <div class="details">
+                    <span>Humedad: <b id="num-humedad">--%</b></span>
+                    <span>Viento: <b id="num-viento">-- km/h</b></span>
+                </div>
+
+                <div class="contenedor-pronostico">
+                    <h4>Pronóstico por horas 🕒</h4>
+                    <div id="contenedor-horas">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: GENERADOR -->
+    <section id="seccion-pass" class="page-view">
+        <div class="clock-container">
+            <h3>🔐 <b>Generador de Passwords</b></h3>
+            <div class="password-display">
+                <span id="resultado-pass">********</span>
+            </div>
+            <div class="slider-container">
+                <label>Largo: <span id="valor-largo">12</span></label>
+                <input type="range" id="barra-largo" min="8" max="32" value="12">
+            </div>
+            <button id="boton-generar" class="btn-main">Crear Contraseña</button>
+            <button id="boton-copiar" class="btn-secondary">Copiar</button>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: MIS LINKS -->
+    <section id="seccion-links" class="page-view">
+        <div class="clock-container">
+            <h3>🔗 <b>Mis Enlaces</b></h3>
+            <div class="search-box-links">
+                <input type="text" id="nombre-link" placeholder="Nombre (ej: Google)">
+                <input type="text" id="url-link" placeholder="URL (ej: google.com)">
+                <button id="boton-añadir" class="btn-main">Guardar Link</button>
+            </div>
+            <div id="lista-links" class="links-container"></div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

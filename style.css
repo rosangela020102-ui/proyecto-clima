@@ -1,0 +1,234 @@
+/* --- MIS VARIABLES DE COLORES --- */
+:root {
+    --color-fondo: #030712;
+    --color-cristal: rgba(255, 255, 255, 0.05);
+    --color-cristal-fuerte: rgba(255, 255, 255, 0.1); /* Para hovers */
+    --color-cristal-oscuro: rgba(0, 0, 0, 0.3);       /* Para inputs */
+    --color-borde: rgba(255, 255, 255, 0.1);
+    --color-azul: #00d4ff;
+    --color-texto: #f8fafc;
+    --color-texto-gris: #94a3b8;
+    --color-rojo: #ff4646;
+    --color-blanco: #ffffff;
+    --color-negro: #000000;
+    --color-nav-bg: rgba(15, 23, 42, 0.9);
+    --sombra-principal: rgba(0, 0, 0, 0.5);
+}
+
+/* --- ESTILO GENERAL --- */
+body {
+    margin: 0;
+    padding: 100px 0 40px 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background-color: var(--color-fondo);
+    background-size: cover;
+    background-position: center;
+    color: var(--color-texto);
+    overflow-x: hidden;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--sombra-principal); /* Usamos variable */
+    z-index: -1;
+}
+
+/* --- MENÚ DE NAVEGACIÓN --- */
+.glass-nav {
+    position: fixed;
+    top: 20px;
+    background: var(--color-nav-bg); /* Usamos variable */
+    padding: 10px;
+    border-radius: 15px;
+    border: 1px solid var(--color-borde);
+    z-index: 1000;
+    display: flex;
+    gap: 10px;
+}
+
+.glass-nav a {
+    color: var(--color-texto-gris);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 15px;
+    border-radius: 10px;
+}
+
+.glass-nav a:hover {
+    color: var(--color-texto);
+    background: var(--color-cristal-fuerte); /* Usamos variable */
+}
+
+/* --- CAJAS CONTENEDORAS --- */
+.page-view {
+    width: 100%;
+    margin-top: 20px;
+    display: none; 
+    justify-content: center;
+}
+
+#seccion-inicio {
+    display: flex;
+}
+
+.clock-container {
+    background: var(--color-cristal);
+    border: 1px solid var(--color-borde);
+    padding: 40px;
+    border-radius: 30px;
+    width: 85%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 10px 30px var(--sombra-principal); /* Usamos variable */
+    backdrop-filter: blur(10px);
+}
+
+/* --- RELOJ --- */
+#reloj-digital {
+    font-size: 70px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#horas, #minutos, #segundos {
+    color: var(--color-azul);
+}
+
+.dots {
+    color: var(--color-azul);
+    animation: parpadeo 1s infinite;
+}
+
+@keyframes parpadeo {
+    50% { opacity: 0; }
+}
+
+#fecha-actual {
+    font-size: 14px;
+    color: var(--color-azul);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+#mensaje-bienvenida {
+    margin-top: 20px;
+    padding: 10px;
+    font-size: 16px;
+    color: var(--color-texto-gris);
+    background: var(--color-cristal);
+    border-radius: 50px;
+    display: inline-block;
+}
+
+/* --- CLIMA --- */
+.search-box {
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+}
+
+#info-clima {
+    display: none; 
+    margin-top: 20px;
+}
+
+.contenedor-pronostico {
+    margin-top: 30px;
+    border-top: 1px solid var(--color-borde);
+    padding-top: 15px;
+}
+
+#contenedor-horas {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px 5px;
+}
+
+.forecast-item {
+    background: var(--color-cristal);
+    padding: 10px;
+    border-radius: 10px;
+    min-width: 60px;
+    border: 1px solid var(--color-borde);
+}
+
+/* --- FORMULARIOS --- */
+#entrada-ciudad, #nombre-link, #url-link {
+    background: var(--color-cristal-oscuro); /* Usamos variable */
+    border: 1px solid var(--color-borde);
+    padding: 12px;
+    border-radius: 10px;
+    color: var(--color-blanco); /* Usamos variable */
+    width: 100%;
+}
+
+#boton-buscar {
+    background: var(--color-blanco); /* Usamos variable */
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* --- BOTONES --- */
+.btn-main {
+    background: var(--color-azul);
+    color: var(--color-negro); /* Usamos variable */
+    border: none;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.btn-secondary {
+    background: var(--color-cristal-fuerte); /* Usamos variable */
+    color: var(--color-blanco); /* Usamos variable */
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* --- LISTA DE LINKS --- */
+.link-item {
+    background: var(--color-cristal);
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    border: 1px solid var(--color-borde);
+}
+
+.link-item a {
+    color: var(--color-azul);
+    text-decoration: none;
+}
+
+.link-item button {
+    background: var(--color-rojo);
+    color: var(--color-blanco); /* Usamos variable */
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* --- MÓVIL --- */
+@media (max-width: 500px) {
+    #reloj-digital { font-size: 45px; }
+    .clock-container { width: 90%; padding: 20px; }
+}
